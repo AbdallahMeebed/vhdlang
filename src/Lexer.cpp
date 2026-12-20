@@ -73,20 +73,9 @@ int Lexer::lexFile() {
 }
 
 const Token Lexer::peak() {
-    for (auto it = tokens.cbegin(); it != tokens.cend(); it++) {
-        TerminalName currentName = it->getName();
-        if (currentName != TerminalName::WHITESPACE &&
-            currentName != TerminalName::COMMENT &&
-            currentName != TerminalName::NEWLINE) {
-            return *it;
-        }
-    }
-
-    // Empty so we return eof
-    return eofToken;
+    return this->peakN(0);
 }
 
-// TODO: implement in terms of peakN maybe
 Token Lexer::pop() {
     while (!tokens.empty()) {
         Token token = tokens.front();
@@ -109,17 +98,14 @@ bool Lexer::match(TerminalName name) {
 }
 
 // n = 0 means next token
-// TODO: change implementation, doesn't work
 const Token Lexer::peakN(int n) {
-    while (!tokens.empty()) {
-        Token token = tokens.front();
-        TerminalName currentName = token.getName();
-        tokens.pop_front();
+    for (const Token& curToken : tokens) {
+        TerminalName currentName = curToken.getName();
         if (currentName != TerminalName::WHITESPACE &&
             currentName != TerminalName::COMMENT &&
             currentName != TerminalName::NEWLINE &&
-            n-- > 0) {
-            return token;
+            n-- <= 0) {
+            return curToken;
         }
     }
 

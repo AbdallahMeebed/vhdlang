@@ -310,13 +310,13 @@ int Common::parseInterfaceSignalDeclaration(vhdlang::Lexer& lexer,
     }
 
     // optional
-    // if (Pattern::matchWALRUS(lexer)) {
-    //     lexer.pop();
-    //     result = parseExpression(lexer, tree.get());
-    //     if (result != 0) {
-    //         return PARSE_ERROR;
-    //     }
-    // }
+    if (Pattern::matchWALRUS(lexer)) {
+        lexer.pop();
+        result = parseExpression(lexer, tree.get());
+        if (result != 0) {
+            return PARSE_ERROR;
+        }
+    }
 
     parent->addChild(std::move(tree));
     return 0;
